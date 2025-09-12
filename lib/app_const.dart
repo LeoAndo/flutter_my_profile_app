@@ -226,7 +226,7 @@ final List<Info> schoolWorkList = [
 
 final List<Info> devList = [
   const Info(
-    title: "【Mobile】[継続中]スタートアッププロジェクト",
+    title: "【Mobile】[継続中]D社アプリシステム開発支援",
     content: """
 対応バージョン
 Android: 未定
@@ -245,7 +245,7 @@ iOS: 未定
 ・スタートアッププロジェクトの新機能開発や実現可能性調査
 """,
     kikan: "2025/09/01 - 未定",
-    position: "Mobile 2名体制",
+    position: "Mobile リードエンジニア 2名体制",
     icons: [Icons.flutter_dash_outlined],
   ),
   const Info(
