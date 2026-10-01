@@ -101,6 +101,26 @@ final List<Repository> portphorioMonacaList = [
 
 final List<Info> schoolWorkList = [
   const Info(
+    title: "2026年　担当科目",
+    content: """
+◆前期授業
+・Java プログラミング
+・Linux
+
+◆後期授業
+・ハイブリッドアプリ開発技法 (Monaca, Flutter)
+・Android プログラミング (Java)
+・Android プログラミング (Kotlin)
+""",
+    kikan: "2026/04/01 - 2027/03/31",
+    position: "メイン講師",
+    icons: [
+      Icons.android_outlined,
+      Icons.apple_outlined,
+      Icons.flutter_dash_outlined
+    ],
+  ),
+  const Info(
     title: "2025年　担当科目",
     content: """
 ◆前期授業
@@ -226,34 +246,32 @@ final List<Info> schoolWorkList = [
 
 final List<Info> devList = [
   const Info(
-    title: "【Mobile】[継続中]D社アプリシステム開発支援",
+    title: "【Mobile】D社アプリシステム開発支援",
     content: """
 対応バージョン
-Android: 未定
-iOS: 未定
+Android: 10以降
+iOS: 16以降
 
 開発手法
 ・アジャイル
 
 開発環境
 ・Mobile: Flutter
-・Web: 未定
-・Backend: 未定
-・Infrastructure: 未定
+・Backend: Java
 
 担当業務
 ・スタートアッププロジェクトの新機能開発や実現可能性調査
 """,
-    kikan: "2025/09/01 - 未定",
-    position: "Mobile リードエンジニア 2名体制",
+    kikan: "2025/09/01 - 2026/10/31",
+    position: "Mobile リードエンジニア 1名体制",
     icons: [Icons.flutter_dash_outlined],
   ),
   const Info(
-    title: "【Mobile・Web・Backend】[継続中]OJT支援ツールの開発",
+    title: "【Mobile・Web・Backend】OJT支援ツールの開発",
     content: """
 対応バージョン
-Android: 6.0～
-iOS: 13.0～
+Android: 10以降
+iOS: 16以降
 
 開発手法
 ・アジャイル
@@ -262,14 +280,12 @@ iOS: 13.0～
 ・Mobile: Flutter
 ・Web: React
 ・Backend: Java Spring Framework
-・Infrastructure: Amazon Web Services
 
 担当業務
 ・Mobile・Web・Backend側の機能開発や実現可能性調査
 ・React Native製アプリをFlutterで作り直し
-・保守作業
 """,
-    kikan: "2023/02/01 - 未定",
+    kikan: "2023/02/01 - 2026/05/31",
     position: "Mobile・Web リードエンジニア 1名体制 / Backend 2名体制",
     icons: [Icons.flutter_dash_outlined],
   ),
