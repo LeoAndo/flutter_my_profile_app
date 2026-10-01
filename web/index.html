@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="ja">
 <head>
   <!--
     If you are serving your web app in a path other than the root, change the
@@ -17,6 +17,7 @@
   <base href="$FLUTTER_BASE_HREF">
 
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
   <meta name="description" content="A new Flutter project.">
 
@@ -32,27 +33,117 @@
   <title>flutter_ui_catalog_app</title>
   <link rel="manifest" href="manifest.json">
 
-  <script>
-    // The value below is injected by flutter build, do not touch.
-    var serviceWorkerVersion = null;
-  </script>
-  <!-- This script adds the flutter initialization JS code -->
-  <script src="flutter.js" defer></script>
+  <style>
+    html, body {
+      margin: 0;
+      background: #fdf7ff;
+      color: #1d1b20;
+      font-family: system-ui, sans-serif;
+    }
+    #loading {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: #fdf7ff;
+      text-align: center;
+    }
+    #loading h1 { font-size: 24px; font-weight: 500; }
+    #loading p { line-height: 1.6; }
+    .spinner {
+      width: 32px;
+      height: 32px;
+      border: 3px solid #e8def8;
+      border-top-color: #6750a4;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+    #retry {
+      border: 0;
+      border-radius: 20px;
+      padding: 10px 24px;
+      background: #6750a4;
+      color: white;
+      font: inherit;
+      cursor: pointer;
+    }
+    [hidden] { display: none !important; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) {
+      .spinner { animation: none; }
+    }
+  </style>
 </head>
 <body>
+  <!-- Render immediately, without waiting for Flutter or external fonts. -->
+  <div id="loading">
+    <h1>My Profile App</h1>
+    <div id="spinner" class="spinner" aria-hidden="true"></div>
+    <p id="loading-message" role="status">経歴書を読み込んでいます…</p>
+    <button id="retry" type="button" hidden>再読み込み</button>
+    <noscript>経歴書を表示するにはJavaScriptを有効にしてください。</noscript>
+  </div>
   <script>
-    window.addEventListener('load', function(ev) {
-      // Download main.dart.js
-      _flutter.loader.loadEntrypoint({
-        serviceWorker: {
-          serviceWorkerVersion: serviceWorkerVersion,
+    {{flutter_js}}
+    {{flutter_build_config}}
+
+    const loading = document.getElementById('loading');
+    const retry = document.getElementById('retry');
+    retry.addEventListener('click', () => window.location.reload());
+
+    function showStartupError(error) {
+      console.error('Failed to start My Profile App:', error);
+      if (!loading.isConnected) return;
+      document.getElementById('spinner').hidden = true;
+      document.getElementById('loading-message').textContent =
+        '読み込めませんでした。通信環境を確認して、再読み込みしてください。';
+      retry.hidden = false;
+    }
+
+    // runApp() can finish before painting. Keep the loading screen until
+    // Flutter has actually rendered its first frame.
+    window.addEventListener('flutter-first-frame', () => loading.remove(),
+      { once: true });
+
+    // The callback-based loader does not reject on entrypoint download errors.
+    window.addEventListener('error', (event) => {
+      if (event.target instanceof HTMLScriptElement &&
+          event.target.src === new URL('main.dart.js', document.baseURI).href) {
+        showStartupError(event);
+      }
+    }, true);
+
+    // Retire only this app's legacy worker, without blocking startup or
+    // touching other GitHub Pages apps on the same origin.
+    if ('serviceWorker' in navigator) {
+      const appScope = new URL('.', document.baseURI).href;
+      const workerUrl = new URL('flutter_service_worker.js', appScope).href;
+      navigator.serviceWorker.getRegistration(appScope).then((registration) => {
+        const worker = registration?.active ?? registration?.waiting ??
+          registration?.installing;
+        if (registration?.scope === appScope && worker &&
+            new URL(worker.scriptURL).href.split('?')[0] === workerUrl) {
+          return registration.unregister();
         }
-      }).then(function(engineInitializer) {
-        return engineInitializer.initializeEngine();
-      }).then(function(appRunner) {
-        return appRunner.runApp();
-      });
-    });
+      }).catch((error) => console.warn('Legacy worker cleanup failed:', error));
+    }
+
+    // The modern loader downloads the app and rendering engine in parallel.
+    // Do not wait for window.load or register a caching service worker.
+    _flutter.loader.load({
+      onEntrypointLoaded: async (engineInitializer) => {
+        try {
+          const appRunner = await engineInitializer.initializeEngine();
+          await appRunner.runApp();
+        } catch (error) {
+          showStartupError(error);
+        }
+      }
+    }).catch(showStartupError);
   </script>
 </body>
 </html>
