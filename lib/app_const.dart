@@ -3,6 +3,41 @@ import 'package:flutter/material.dart';
 import 'info.dart';
 import 'repository.dart';
 
+// 公開リポジトリを作成日の新しい順に掲載（2026年12月2日時点）。
+final List<Repository> portphorioRecentList = [
+  const Repository(
+      title: "Android Studioのテンプレート比較",
+      description: "Java / Empty Views Activity / バージョンごとの生成コード・設定の比較",
+      url:
+          "https://github.com/LeoAndo/android-studio-empty-views-activity-templates",
+      icons: [Icons.android_outlined]),
+  const Repository(
+      title: "ハイブリッドアプリ開発の授業教材",
+      description: "Monaca / Flutter / HTML教材とサンプルアプリ",
+      url: "https://github.com/LeoAndo/jec-25cm-hybrid-app",
+      icons: [Icons.web_outlined, Icons.flutter_dash_outlined]),
+  const Repository(
+      title: "Kotlin演習の授業教材",
+      description: "Kotlin / Android / Java・Swiftとの比較を交えた演習教材",
+      url: "https://github.com/LeoAndo/jec-25cm-kotlin",
+      icons: [Icons.android_outlined, Icons.school_outlined]),
+  const Repository(
+      title: "Androidプログラミングの授業教材",
+      description: "Java / XML / 入門から画面遷移・データ保存までのHTML教材",
+      url: "https://github.com/LeoAndo/jec-26cm-android-programming-1",
+      icons: [Icons.android_outlined, Icons.school_outlined]),
+  const Repository(
+      title: "Java Scannerのサンプル集",
+      description: "Java / コンソール入力を学ぶ授業用サンプル",
+      url: "https://github.com/LeoAndo/JecJava26cmScannerDemo",
+      icons: [Icons.code_outlined, Icons.school_outlined]),
+  const Repository(
+      title: "ARB・Excel変換ツール",
+      description: "React / TypeScript / FlutterのARBファイルとExcelを相互変換",
+      url: "https://github.com/LeoAndo/arb-excel-converter",
+      icons: [Icons.web_outlined]),
+];
+
 final List<Repository> portphorioAndroidList = [
   const Repository(
       title: "TrustedTime APIの実験アプリ",
