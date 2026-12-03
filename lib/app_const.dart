@@ -14,17 +14,17 @@ final List<Repository> portphorioRecentList = [
   const Repository(
       title: "ハイブリッドアプリ開発の授業教材",
       description: "Monaca / Flutter / HTML教材とサンプルアプリ",
-      url: "https://github.com/LeoAndo/jec-25cm-hybrid-app",
+      url: "https://leoando.github.io/jec-25cm-hybrid-app/",
       icons: [Icons.web_outlined, Icons.flutter_dash_outlined]),
   const Repository(
       title: "Kotlin演習の授業教材",
       description: "Kotlin / Android / Java・Swiftとの比較を交えた演習教材",
-      url: "https://github.com/LeoAndo/jec-25cm-kotlin",
+      url: "https://leoando.github.io/jec-25cm-kotlin/",
       icons: [Icons.android_outlined, Icons.school_outlined]),
   const Repository(
       title: "Androidプログラミングの授業教材",
       description: "Java / XML / 入門から画面遷移・データ保存までのHTML教材",
-      url: "https://github.com/LeoAndo/jec-26cm-android-programming-1",
+      url: "https://leoando.github.io/jec-26cm-android-programming-1/",
       icons: [Icons.android_outlined, Icons.school_outlined]),
   const Repository(
       title: "Java Scannerのサンプル集",
