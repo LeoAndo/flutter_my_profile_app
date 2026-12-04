@@ -19,19 +19,68 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="A new Flutter project.">
+  <meta name="description" content="Leo Andoの開発・講師経歴、制作物、保有資格をご紹介します。">
 
   <!-- iOS meta tags & icons -->
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="flutter_ui_catalog_app">
+  <meta name="apple-mobile-web-app-title" content="Leo Ando Portfolio">
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="favicon.png"/>
 
-  <title>flutter_ui_catalog_app</title>
+  <title>Leo Ando | ポートフォリオ</title>
   <link rel="manifest" href="manifest.json">
+  <link rel="alternate" hreflang="ja" href="https://leoando.github.io/flutter_my_profile_app/?lang=ja">
+  <link rel="alternate" hreflang="en" href="https://leoando.github.io/flutter_my_profile_app/?lang=en">
+
+  <script>
+    // Resolve the language before the page is painted, using the same
+    // precedence as Flutter: URL, saved choice, browser preferences, Japanese.
+    (() => {
+      const supportedLanguage = (value) => {
+        const code = value?.toLowerCase();
+        return code === 'ja' || code === 'en' ? code : null;
+      };
+      // Dart's Uri.queryParameters uses the last value for repeated keys.
+      const queryLanguages = new URL(window.location.href)
+        .searchParams.getAll('lang');
+      let language = supportedLanguage(queryLanguages.pop());
+
+      if (!language) {
+        try {
+          language = supportedLanguage(
+            window.localStorage.getItem('leoando.portfolio.language'));
+        } catch (_) {
+          // Browser privacy settings can make storage unavailable.
+        }
+      }
+      if (!language) {
+        for (const preferred of navigator.languages ?? []) {
+          language = supportedLanguage(preferred.split(/[-_]/)[0]);
+          if (language) break;
+        }
+      }
+      language ??= 'ja';
+
+      const metadata = {
+        ja: {
+          title: 'Leo Ando | ポートフォリオ',
+          description: 'Leo Andoの開発・講師経歴、制作物、保有資格をご紹介します。'
+        },
+        en: {
+          title: 'Leo Ando | Portfolio',
+          description: 'Development and teaching experience, projects, and certifications by Leo Ando.'
+        }
+      }[language];
+
+      document.documentElement.lang = language;
+      document.title = metadata.title;
+      document.querySelector('meta[name="description"]')
+        .setAttribute('content', metadata.description);
+    })();
+  </script>
 
   <style>
     html, body {
@@ -85,7 +134,10 @@
     <div id="spinner" class="spinner" aria-hidden="true"></div>
     <p id="loading-message" role="status">経歴書を読み込んでいます…</p>
     <button id="retry" type="button" hidden>再読み込み</button>
-    <noscript>経歴書を表示するにはJavaScriptを有効にしてください。</noscript>
+    <noscript>
+      <p lang="ja">経歴書を表示するにはJavaScriptを有効にしてください。</p>
+      <p lang="en">Please enable JavaScript to view this portfolio.</p>
+    </noscript>
   </div>
   <script>
     {{flutter_js}}
@@ -93,6 +145,21 @@
 
     const loading = document.getElementById('loading');
     const retry = document.getElementById('retry');
+    const startupMessages = {
+      ja: {
+        loading: '経歴書を読み込んでいます…',
+        error: '読み込めませんでした。通信環境を確認して、再読み込みしてください。',
+        retry: '再読み込み'
+      },
+      en: {
+        loading: 'Loading portfolio…',
+        error: 'Unable to load the portfolio. Please check your connection and try again.',
+        retry: 'Reload'
+      }
+    }[document.documentElement.lang];
+    document.getElementById('loading-message').textContent =
+      startupMessages.loading;
+    retry.textContent = startupMessages.retry;
     retry.addEventListener('click', () => window.location.reload());
 
     function showStartupError(error) {
@@ -100,7 +167,7 @@
       if (!loading.isConnected) return;
       document.getElementById('spinner').hidden = true;
       document.getElementById('loading-message').textContent =
-        '読み込めませんでした。通信環境を確認して、再読み込みしてください。';
+        startupMessages.error;
       retry.hidden = false;
     }
 

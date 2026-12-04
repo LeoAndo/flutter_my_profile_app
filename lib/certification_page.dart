@@ -1,35 +1,36 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'app_language.dart';
+import 'l10n/generated/app_localizations.dart';
 
 class CertificationPage extends StatelessWidget {
-  CertificationPage({super.key});
-
-  final List<String> infoList = [
-    "PHP7技術者認定初級(令和１年取得)",
-    "Python3 エンジニア認定基礎(令和１年取得)",
-    "洋裁検定3級(平成18年取得)"
-  ];
+  const CertificationPage({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final strings = AppLocalizations.of(context);
+    final entries = [
+      strings.phpCertification,
+      strings.pythonCertification,
+      strings.dressmakingCertification,
+    ];
     return Scaffold(
-      appBar: AppBar(title: const Text("保有資格")),
-      body: Padding(
+      appBar: AppBar(
+        title: Text(
+          strings.certifications,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        ),
+        actions: const [LanguageSwitcher()],
+      ),
+      body: ListView.builder(
         padding: const EdgeInsets.fromLTRB(8, 16, 8, 16),
-        child: Column(
-          children: <Widget>[
-            Expanded(
-                child: ListView.builder(
-                    itemCount: infoList.length,
-                    itemBuilder: (BuildContext context, int index) {
-                      final item = infoList[index];
-                      return Card(
-                        child: ListTile(
-                          title: Text(item),
-                          contentPadding: const EdgeInsets.all(8),
-                        ),
-                      );
-                    })),
-          ],
+        itemCount: entries.length,
+        itemBuilder: (context, index) => Card(
+          child: ListTile(
+            title: Text(entries[index]),
+            contentPadding: const EdgeInsets.all(8),
+          ),
         ),
       ),
     );
