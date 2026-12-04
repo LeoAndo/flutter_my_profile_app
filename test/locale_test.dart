@@ -47,17 +47,20 @@ void main() {
     );
   });
 
-  test('an unsupported browser or missing preference falls back to Japanese', () {
-    expect(
-      resolveAppLocale(
-        uri: Uri.parse('https://example.com/portfolio/'),
-        preferredLocales: const [Locale('de')],
-      ),
-      const Locale('ja'),
-    );
-    expect(
-      resolveAppLocale(uri: Uri.parse('https://example.com/portfolio/')),
-      const Locale('ja'),
-    );
-  });
+  test(
+    'an unsupported browser or missing preference falls back to Japanese',
+    () {
+      expect(
+        resolveAppLocale(
+          uri: Uri.parse('https://example.com/portfolio/'),
+          preferredLocales: const [Locale('de')],
+        ),
+        const Locale('ja'),
+      );
+      expect(
+        resolveAppLocale(uri: Uri.parse('https://example.com/portfolio/')),
+        const Locale('ja'),
+      );
+    },
+  );
 }

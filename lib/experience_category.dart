@@ -7,12 +7,12 @@ enum ExperienceCategory {
   teaching;
 
   String title(AppLocalizations strings) => switch (this) {
-        development => strings.developmentExperience,
-        teaching => strings.teachingExperience,
-      };
+    development => strings.developmentExperience,
+    teaching => strings.teachingExperience,
+  };
 
   List<Info> entries(AppLocalizations strings) => switch (this) {
-        development => devList(strings),
-        teaching => schoolWorkList(strings),
-      };
+    development => devList(strings),
+    teaching => schoolWorkList(strings),
+  };
 }

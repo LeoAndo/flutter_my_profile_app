@@ -28,7 +28,8 @@ class _MyAppState extends State<MyApp> {
   @override
   void initState() {
     super.initState();
-    _locale = widget.initialLocale ??
+    _locale =
+        widget.initialLocale ??
         resolveAppLocale(
           uri: Uri.base,
           savedLanguage: preferences.readSavedLanguage(),
@@ -82,7 +83,11 @@ class MyHomePage extends StatelessWidget {
     final strings = AppLocalizations.of(context);
     return Scaffold(
       appBar: AppBar(
-        title: Text(strings.appTitle, maxLines: 1, overflow: TextOverflow.ellipsis),
+        title: Text(
+          strings.appTitle,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        ),
         actions: const [LanguageSwitcher()],
       ),
       body: LayoutBuilder(
@@ -121,13 +126,16 @@ class MyHomePage extends StatelessWidget {
                   key: const ValueKey('certifications'),
                   icon: const Icon(Icons.add_business),
                   label: Text(strings.certifications),
-                  onPressed: () => _openPage(context, const CertificationPage()),
+                  onPressed: () =>
+                      _openPage(context, const CertificationPage()),
                 ),
                 ElevatedButton.icon(
                   icon: const Icon(Icons.handshake_rounded),
                   label: Text(strings.sponsors),
                   onPressed: () async {
-                    final url = Uri.parse('https://github.com/sponsors/LeoAndo');
+                    final url = Uri.parse(
+                      'https://github.com/sponsors/LeoAndo',
+                    );
                     if (!await launchUrl(
                       url,
                       mode: LaunchMode.externalApplication,
@@ -145,9 +153,6 @@ class MyHomePage extends StatelessWidget {
   }
 
   void _openPage(BuildContext context, Widget page) {
-    Navigator.push(
-      context,
-      MaterialPageRoute<void>(builder: (_) => page),
-    );
+    Navigator.push(context, MaterialPageRoute<void>(builder: (_) => page));
   }
 }

@@ -28,17 +28,15 @@ void main() {
     en = await AppLocalizations.delegate.load(const Locale('en'));
   });
 
-  testWidgets('home switches both ways and supplies Japanese Material labels',
-      (tester) async {
+  testWidgets('home switches both ways and supplies Japanese Material labels', (
+    tester,
+  ) async {
     await tester.pumpWidget(const MyApp(initialLocale: Locale('ja')));
     await tester.pumpAndSettle();
     expect(find.text(ja.developmentExperience), findsOneWidget);
     final japaneseContext = tester.element(find.byType(Scaffold));
     expect(Localizations.localeOf(japaneseContext), const Locale('ja'));
-    expect(
-      MaterialLocalizations.of(japaneseContext).backButtonTooltip,
-      '戻る',
-    );
+    expect(MaterialLocalizations.of(japaneseContext).backButtonTooltip, '戻る');
 
     await switchTo(tester, 'English');
     expect(find.text(en.developmentExperience), findsOneWidget);
@@ -48,8 +46,9 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('an open development detail and its back stack change language',
-      (tester) async {
+  testWidgets('an open development detail and its back stack change language', (
+    tester,
+  ) async {
     await tester.pumpWidget(const MyApp(initialLocale: Locale('ja')));
     await tester.pumpAndSettle();
     await openSection(tester, 'development');
@@ -70,8 +69,9 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('teaching content and qualifications are fully localized',
-      (tester) async {
+  testWidgets('teaching content and qualifications are fully localized', (
+    tester,
+  ) async {
     await tester.pumpWidget(const MyApp(initialLocale: Locale('en')));
     await tester.pumpAndSettle();
     await openSection(tester, 'teaching');
@@ -92,8 +92,9 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('recent projects remain first and translate in the open list',
-      (tester) async {
+  testWidgets('recent projects remain first and translate in the open list', (
+    tester,
+  ) async {
     await tester.pumpWidget(const MyApp(initialLocale: Locale('ja')));
     await tester.pumpAndSettle();
     await openSection(tester, 'portfolio');
@@ -105,44 +106,51 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  test('both languages preserve the same dates, project links, and ordering', () {
-    final japaneseProjects = [
-      ...portphorioRecentList(ja),
-      ...portphorioAndroidList(ja),
-      ...portphorioFlutterList(ja),
-      ...portphorioiOSList(ja),
-      ...portphorioXamarinList(ja),
-      ...portphorioKMPList(ja),
-      ...portphorioMonacaList(ja),
-    ];
-    final englishProjects = [
-      ...portphorioRecentList(en),
-      ...portphorioAndroidList(en),
-      ...portphorioFlutterList(en),
-      ...portphorioiOSList(en),
-      ...portphorioXamarinList(en),
-      ...portphorioKMPList(en),
-      ...portphorioMonacaList(en),
-    ];
-    expect(japaneseProjects, hasLength(22));
-    expect(englishProjects.map((p) => p.url),
-        japaneseProjects.map((p) => p.url));
-    expect(englishProjects.take(6).map((p) => p.url), [
-      'https://github.com/LeoAndo/android-studio-empty-views-activity-templates',
-      'https://leoando.github.io/jec-25cm-hybrid-app/',
-      'https://leoando.github.io/jec-25cm-kotlin/',
-      'https://leoando.github.io/jec-26cm-android-programming-1/',
-      'https://github.com/LeoAndo/JecJava26cmScannerDemo',
-      'https://github.com/LeoAndo/arb-excel-converter',
-    ]);
-    expect(devList(en).map((p) => p.kikan),
-        devList(ja).map((p) => p.kikan));
-    expect(schoolWorkList(en).map((p) => p.kikan),
-        schoolWorkList(ja).map((p) => p.kikan));
-  });
+  test(
+    'both languages preserve the same dates, project links, and ordering',
+    () {
+      final japaneseProjects = [
+        ...portphorioRecentList(ja),
+        ...portphorioAndroidList(ja),
+        ...portphorioFlutterList(ja),
+        ...portphorioiOSList(ja),
+        ...portphorioXamarinList(ja),
+        ...portphorioKMPList(ja),
+        ...portphorioMonacaList(ja),
+      ];
+      final englishProjects = [
+        ...portphorioRecentList(en),
+        ...portphorioAndroidList(en),
+        ...portphorioFlutterList(en),
+        ...portphorioiOSList(en),
+        ...portphorioXamarinList(en),
+        ...portphorioKMPList(en),
+        ...portphorioMonacaList(en),
+      ];
+      expect(japaneseProjects, hasLength(22));
+      expect(
+        englishProjects.map((p) => p.url),
+        japaneseProjects.map((p) => p.url),
+      );
+      expect(englishProjects.take(6).map((p) => p.url), [
+        'https://github.com/LeoAndo/android-studio-empty-views-activity-templates',
+        'https://leoando.github.io/jec-25cm-hybrid-app/',
+        'https://leoando.github.io/jec-25cm-kotlin/',
+        'https://leoando.github.io/jec-26cm-android-programming-1/',
+        'https://github.com/LeoAndo/JecJava26cmScannerDemo',
+        'https://github.com/LeoAndo/arb-excel-converter',
+      ]);
+      expect(devList(en).map((p) => p.kikan), devList(ja).map((p) => p.kikan));
+      expect(
+        schoolWorkList(en).map((p) => p.kikan),
+        schoolWorkList(ja).map((p) => p.kikan),
+      );
+    },
+  );
 
-  testWidgets('language controls and English content fit a narrow phone',
-      (tester) async {
+  testWidgets('language controls and English content fit a narrow phone', (
+    tester,
+  ) async {
     tester.view.physicalSize = const Size(320, 640);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);

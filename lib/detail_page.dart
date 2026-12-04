@@ -46,12 +46,12 @@ class _Section extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Column(
-        children: [
-          ListTile(
-            title: Text(title, textAlign: TextAlign.center),
-            tileColor: Colors.cyanAccent,
-          ),
-          ListTile(title: Text(content, textAlign: TextAlign.start)),
-        ],
-      );
+    children: [
+      ListTile(
+        title: Text(title, textAlign: TextAlign.center),
+        tileColor: Colors.cyanAccent,
+      ),
+      ListTile(title: Text(content, textAlign: TextAlign.start)),
+    ],
+  );
 }

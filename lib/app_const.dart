@@ -7,132 +7,153 @@ import 'repository.dart';
 // 公開リポジトリを作成日の新しい順に掲載（2026年12月2日時点）。
 List<Repository> portphorioRecentList(AppLocalizations l10n) => [
   Repository(
-      title: l10n.recentAndroidStudioTitle,
-      description: l10n.recentAndroidStudioDescription,
-      url:
-          "https://github.com/LeoAndo/android-studio-empty-views-activity-templates",
-      icons: [Icons.android_outlined]),
+    title: l10n.recentAndroidStudioTitle,
+    description: l10n.recentAndroidStudioDescription,
+    url: "https://github.com/LeoAndo/android-studio-empty-views-activity-templates",
+    icons: [Icons.android_outlined],
+  ),
   Repository(
-      title: l10n.recentHybridTeachingTitle,
-      description: l10n.recentHybridTeachingDescription,
-      url: "https://leoando.github.io/jec-25cm-hybrid-app/",
-      icons: [Icons.web_outlined, Icons.flutter_dash_outlined]),
+    title: l10n.recentHybridTeachingTitle,
+    description: l10n.recentHybridTeachingDescription,
+    url: "https://leoando.github.io/jec-25cm-hybrid-app/",
+    icons: [Icons.web_outlined, Icons.flutter_dash_outlined],
+  ),
   Repository(
-      title: l10n.recentKotlinTeachingTitle,
-      description: l10n.recentKotlinTeachingDescription,
-      url: "https://leoando.github.io/jec-25cm-kotlin/",
-      icons: [Icons.android_outlined, Icons.school_outlined]),
+    title: l10n.recentKotlinTeachingTitle,
+    description: l10n.recentKotlinTeachingDescription,
+    url: "https://leoando.github.io/jec-25cm-kotlin/",
+    icons: [Icons.android_outlined, Icons.school_outlined],
+  ),
   Repository(
-      title: l10n.recentAndroidTeachingTitle,
-      description: l10n.recentAndroidTeachingDescription,
-      url: "https://leoando.github.io/jec-26cm-android-programming-1/",
-      icons: [Icons.android_outlined, Icons.school_outlined]),
+    title: l10n.recentAndroidTeachingTitle,
+    description: l10n.recentAndroidTeachingDescription,
+    url: "https://leoando.github.io/jec-26cm-android-programming-1/",
+    icons: [Icons.android_outlined, Icons.school_outlined],
+  ),
   Repository(
-      title: l10n.recentJavaScannerTitle,
-      description: l10n.recentJavaScannerDescription,
-      url: "https://github.com/LeoAndo/JecJava26cmScannerDemo",
-      icons: [Icons.code_outlined, Icons.school_outlined]),
+    title: l10n.recentJavaScannerTitle,
+    description: l10n.recentJavaScannerDescription,
+    url: "https://github.com/LeoAndo/JecJava26cmScannerDemo",
+    icons: [Icons.code_outlined, Icons.school_outlined],
+  ),
   Repository(
-      title: l10n.recentArbExcelTitle,
-      description: l10n.recentArbExcelDescription,
-      url: "https://github.com/LeoAndo/arb-excel-converter",
-      icons: [Icons.web_outlined]),
+    title: l10n.recentArbExcelTitle,
+    description: l10n.recentArbExcelDescription,
+    url: "https://github.com/LeoAndo/arb-excel-converter",
+    icons: [Icons.web_outlined],
+  ),
 ];
 
 List<Repository> portphorioAndroidList(AppLocalizations l10n) => [
   Repository(
-      title: l10n.androidTrustedTimeTitle,
-      description: l10n.androidTrustedTimeDescription,
-      url: "https://github.com/LeoAndo/android-trustedtime-samples",
-      icons: [Icons.android_outlined]),
+    title: l10n.androidTrustedTimeTitle,
+    description: l10n.androidTrustedTimeDescription,
+    url: "https://github.com/LeoAndo/android-trustedtime-samples",
+    icons: [Icons.android_outlined],
+  ),
   Repository(
-      title: l10n.androidComposeMigrationTitle,
-      description: l10n.androidComposeMigrationDescription,
-      url: "https://github.com/LeoAndo/AndroidComposeMigrationDemo",
-      icons: [Icons.android_outlined]),
+    title: l10n.androidComposeMigrationTitle,
+    description: l10n.androidComposeMigrationDescription,
+    url: "https://github.com/LeoAndo/AndroidComposeMigrationDemo",
+    icons: [Icons.android_outlined],
+  ),
   Repository(
-      title: l10n.androidComposeGithubTitle,
-      description: l10n.androidComposeGithubDescription,
-      url: "https://github.com/LeoAndo/AndroidGithubSearch",
-      icons: [Icons.android_outlined]),
+    title: l10n.androidComposeGithubTitle,
+    description: l10n.androidComposeGithubDescription,
+    url: "https://github.com/LeoAndo/AndroidGithubSearch",
+    icons: [Icons.android_outlined],
+  ),
   Repository(
-      title: l10n.androidComposeQuizTitle,
-      description: l10n.androidComposeQuizDescription,
-      url: "https://github.com/LeoAndo/AndroidQuizApp",
-      icons: [Icons.android_outlined]),
+    title: l10n.androidComposeQuizTitle,
+    description: l10n.androidComposeQuizDescription,
+    url: "https://github.com/LeoAndo/AndroidQuizApp",
+    icons: [Icons.android_outlined],
+  ),
   Repository(
-      title: l10n.androidViewsGithubTitle,
-      description: l10n.androidViewsGithubDescription,
-      url: "https://github.com/LeoAndo/android-engineer-codecheck",
-      icons: [Icons.android_outlined]),
+    title: l10n.androidViewsGithubTitle,
+    description: l10n.androidViewsGithubDescription,
+    url: "https://github.com/LeoAndo/android-engineer-codecheck",
+    icons: [Icons.android_outlined],
+  ),
   Repository(
-      title: l10n.androidStampRallyTitle,
-      description: l10n.androidStampRallyDescription,
-      url: "https://github.com/LeoAndo/android-onsen-stamp-rally-app",
-      icons: [Icons.android_outlined]),
+    title: l10n.androidStampRallyTitle,
+    description: l10n.androidStampRallyDescription,
+    url: "https://github.com/LeoAndo/android-onsen-stamp-rally-app",
+    icons: [Icons.android_outlined],
+  ),
   Repository(
-      title: l10n.androidRssKotlinTitle,
-      description: l10n.androidRssKotlinDescription,
-      url: "https://github.com/LeoAndo/YahooNewsRssKotlinSample",
-      icons: [Icons.android_outlined]),
+    title: l10n.androidRssKotlinTitle,
+    description: l10n.androidRssKotlinDescription,
+    url: "https://github.com/LeoAndo/YahooNewsRssKotlinSample",
+    icons: [Icons.android_outlined],
+  ),
   Repository(
-      title: l10n.androidRssJavaTitle,
-      description: l10n.androidRssJavaDescription,
-      url: "https://github.com/LeoAndo/YahooNewsRssJavaSample",
-      icons: [Icons.android_outlined]),
+    title: l10n.androidRssJavaTitle,
+    description: l10n.androidRssJavaDescription,
+    url: "https://github.com/LeoAndo/YahooNewsRssJavaSample",
+    icons: [Icons.android_outlined],
+  ),
   Repository(
-      title: l10n.androidWeatherTitle,
-      description: l10n.androidWeatherDescription,
-      url: "https://github.com/LeoAndo/OpenWeatherMapKotlinSample",
-      icons: [Icons.android_outlined]),
+    title: l10n.androidWeatherTitle,
+    description: l10n.androidWeatherDescription,
+    url: "https://github.com/LeoAndo/OpenWeatherMapKotlinSample",
+    icons: [Icons.android_outlined],
+  ),
 ];
 
 List<Repository> portphorioFlutterList(AppLocalizations l10n) => [
   Repository(
-      title: l10n.flutterGithubTitle,
-      description: l10n.flutterGithubDescription,
-      url: "https://github.com/LeoAndo/flutter_github_search",
-      icons: [Icons.flutter_dash_outlined]),
+    title: l10n.flutterGithubTitle,
+    description: l10n.flutterGithubDescription,
+    url: "https://github.com/LeoAndo/flutter_github_search",
+    icons: [Icons.flutter_dash_outlined],
+  ),
 ];
 
 List<Repository> portphorioiOSList(AppLocalizations l10n) => [
   Repository(
-      title: l10n.iosSwiftuiGithubTitle,
-      description: l10n.iosSwiftuiGithubDescription,
-      url: "https://github.com/LeoAndo/SwiftUIGithubSearch",
-      icons: [Icons.apple_outlined]),
+    title: l10n.iosSwiftuiGithubTitle,
+    description: l10n.iosSwiftuiGithubDescription,
+    url: "https://github.com/LeoAndo/SwiftUIGithubSearch",
+    icons: [Icons.apple_outlined],
+  ),
 ];
 
 List<Repository> portphorioXamarinList(AppLocalizations l10n) => [
   Repository(
-      title: l10n.mauiGithubTitle,
-      description: l10n.mauiGithubDescription,
-      url: "https://github.com/LeoAndo/MauiGithubSearch",
-      icons: [Icons.android_outlined, Icons.apple_outlined]),
+    title: l10n.mauiGithubTitle,
+    description: l10n.mauiGithubDescription,
+    url: "https://github.com/LeoAndo/MauiGithubSearch",
+    icons: [Icons.android_outlined, Icons.apple_outlined],
+  ),
   Repository(
-      title: l10n.xamarinSamplesTitle,
-      description: l10n.xamarinSamplesDescription,
-      url: "https://github.com/LeoAndo/xamarin-forms-app-templates",
-      icons: [Icons.android_outlined, Icons.apple_outlined]),
+    title: l10n.xamarinSamplesTitle,
+    description: l10n.xamarinSamplesDescription,
+    url: "https://github.com/LeoAndo/xamarin-forms-app-templates",
+    icons: [Icons.android_outlined, Icons.apple_outlined],
+  ),
 ];
 List<Repository> portphorioKMPList(AppLocalizations l10n) => [
   Repository(
-      title: l10n.kmpSharedUiTitle,
-      description: l10n.kmpSharedUiDescription,
-      url: "https://github.com/LeoAndo/KMP-App-Template",
-      icons: [Icons.android_outlined, Icons.apple_outlined]),
+    title: l10n.kmpSharedUiTitle,
+    description: l10n.kmpSharedUiDescription,
+    url: "https://github.com/LeoAndo/KMP-App-Template",
+    icons: [Icons.android_outlined, Icons.apple_outlined],
+  ),
   Repository(
-      title: l10n.kmpSharedLogicTitle,
-      description: l10n.kmpSharedLogicDescription,
-      url: "https://github.com/LeoAndo/KMMGithubSearch",
-      icons: [Icons.android_outlined, Icons.apple_outlined]),
+    title: l10n.kmpSharedLogicTitle,
+    description: l10n.kmpSharedLogicDescription,
+    url: "https://github.com/LeoAndo/KMMGithubSearch",
+    icons: [Icons.android_outlined, Icons.apple_outlined],
+  ),
 ];
 List<Repository> portphorioMonacaList(AppLocalizations l10n) => [
   Repository(
-      title: l10n.monacaMovieSearchTitle,
-      description: l10n.monacaMovieSearchDescription,
-      url: "https://github.com/LeoAndo/MonacaMovieTitleSearchApp",
-      icons: [Icons.web_outlined]),
+    title: l10n.monacaMovieSearchTitle,
+    description: l10n.monacaMovieSearchDescription,
+    url: "https://github.com/LeoAndo/MonacaMovieTitleSearchApp",
+    icons: [Icons.web_outlined],
+  ),
 ];
 
 List<Info> schoolWorkList(AppLocalizations l10n) => [
@@ -144,7 +165,7 @@ List<Info> schoolWorkList(AppLocalizations l10n) => [
     icons: [
       Icons.android_outlined,
       Icons.apple_outlined,
-      Icons.flutter_dash_outlined
+      Icons.flutter_dash_outlined,
     ],
   ),
   Info(
@@ -155,7 +176,7 @@ List<Info> schoolWorkList(AppLocalizations l10n) => [
     icons: [
       Icons.android_outlined,
       Icons.apple_outlined,
-      Icons.flutter_dash_outlined
+      Icons.flutter_dash_outlined,
     ],
   ),
   Info(
@@ -166,7 +187,7 @@ List<Info> schoolWorkList(AppLocalizations l10n) => [
     icons: [
       Icons.android_outlined,
       Icons.apple_outlined,
-      Icons.flutter_dash_outlined
+      Icons.flutter_dash_outlined,
     ],
   ),
   Info(
@@ -177,7 +198,7 @@ List<Info> schoolWorkList(AppLocalizations l10n) => [
     icons: [
       Icons.android_outlined,
       Icons.apple_outlined,
-      Icons.flutter_dash_outlined
+      Icons.flutter_dash_outlined,
     ],
   ),
   Info(
