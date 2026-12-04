@@ -49,6 +49,9 @@ jobs:
         env:
           GITHUB_CONTEXT: ${{ github.repository }}
 
+      - name: Version the compiled Web entrypoint
+        run: python3 tool/fingerprint_web.py build/web
+
       - name: upload content artifact
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v3

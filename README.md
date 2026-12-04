@@ -48,6 +48,9 @@ Flutter 3.50 uses the standalone `material_ui` package. The app explicitly combi
 flutter analyze
 flutter test
 flutter build web --release --base-href "/flutter_my_profile_app/"
+python3 tool/fingerprint_web.py build/web
 ```
 
 Pull requests run analysis, localization tests, and a release Web build. A successful push to `main` also deploys the build to GitHub Pages. The published site is built from the source files, not from a checked-in build directory.
+
+The deployment gives the compiled entrypoint a content-based URL so a new HTML page loads the matching app code even when an older JavaScript file is still cached. The URL uses a content-hash query parameter on the existing filename, so older entrypoint URLs continue to resolve after later deployments.
