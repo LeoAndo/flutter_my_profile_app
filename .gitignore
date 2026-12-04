@@ -113,6 +113,7 @@ node_modules/
 #*.freezed.dart
 #*.gr.dart
 #l10n*.dart
+lib/l10n/generated/
 
 ## Test coverage
 coverage/

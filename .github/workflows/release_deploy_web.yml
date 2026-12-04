@@ -3,6 +3,12 @@ on:
   push:
     branches:
     - main
+  pull_request:
+    branches:
+    - main
+
+permissions:
+  contents: read
 
 jobs:
   # Build job
@@ -16,6 +22,7 @@ jobs:
       - name: Install Flutter
         uses: subosito/flutter-action@v2
         with:
+          flutter-version: '3.50.1'
           channel: 'stable'
           cache: true
       
@@ -24,6 +31,15 @@ jobs:
 
       - name: Run flutter pub get
         run: flutter pub get
+
+      - name: Generate translations
+        run: flutter gen-l10n
+
+      - name: Analyze
+        run: flutter analyze
+
+      - name: Test Japanese and English
+        run: flutter test
       
       # ビルドとartifactにコンテンツをアップロード
       - name: Build
@@ -34,6 +50,7 @@ jobs:
           GITHUB_CONTEXT: ${{ github.repository }}
 
       - name: upload content artifact
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v3
         with:
           path: ./build/web
@@ -41,6 +58,7 @@ jobs:
   # Deploy job
   # https://github.com/actions/deploy-pages#usage
   deploy:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     # Add a dependency to the build job
     needs: build
 

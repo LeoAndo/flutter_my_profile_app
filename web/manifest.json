@@ -1,11 +1,11 @@
 {
-    "name": "flutter_ui_catalog_app",
-    "short_name": "flutter_ui_catalog_app",
+    "name": "Leo Ando Portfolio",
+    "short_name": "Leo Ando",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "description": "Development and teaching experience, projects, and certifications by Leo Ando.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

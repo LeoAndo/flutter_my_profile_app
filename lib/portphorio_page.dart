@@ -1,7 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'app_const.dart';
+import 'app_language.dart';
+import 'l10n/generated/app_localizations.dart';
 import 'repository.dart';
 
 class PortphorioPage extends StatefulWidget {
@@ -15,49 +17,36 @@ class _PortphorioPageState extends State<PortphorioPage> {
   final ScrollController _scrollController = ScrollController();
 
   @override
-  void initState() {
-    super.initState();
-    print("call initState");
-    _scrollController.addListener(() {
-      setState(() {
-        print("call addListener setState");
-      });
-    });
-  }
-
-  @override
   void dispose() {
-    super.dispose();
-    print("call dispose");
     _scrollController.dispose();
+    super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
+    final strings = AppLocalizations.of(context);
     return Scaffold(
       appBar: AppBar(
-        title: const Text("ポートフォリオ"),
+        title: Text(strings.portfolio, maxLines: 1, overflow: TextOverflow.ellipsis),
+        actions: const [LanguageSwitcher()],
       ),
       body: Padding(
         padding: const EdgeInsets.fromLTRB(8, 16, 8, 16),
-        child: _buildListView(portphorioRecentList +
-            portphorioAndroidList +
-            portphorioFlutterList +
-            portphorioiOSList +
-            portphorioXamarinList +
-            portphorioKMPList +
-            portphorioMonacaList),
+        child: _buildListView(portphorioRecentList(strings) +
+            portphorioAndroidList(strings) +
+            portphorioFlutterList(strings) +
+            portphorioiOSList(strings) +
+            portphorioXamarinList(strings) +
+            portphorioKMPList(strings) +
+            portphorioMonacaList(strings)),
       ),
       floatingActionButton: FloatingActionButton(
-        onPressed: () => {
-          _scrollController
-              .animateTo(
-                0,
-                duration: const Duration(milliseconds: 2000),
-                curve: Curves.elasticIn,
-              )
-              .then((value) => {print("scrolling finish!")})
-        },
+        tooltip: strings.backToTop,
+        onPressed: () => _scrollController.animateTo(
+          0,
+          duration: const Duration(milliseconds: 400),
+          curve: Curves.easeOut,
+        ),
         child: const Icon(
           Icons.arrow_upward,
           color: Colors.white,
@@ -69,6 +58,7 @@ class _PortphorioPageState extends State<PortphorioPage> {
   Widget _buildListView(List<Repository> items) {
     return ListView.builder(
         controller: _scrollController,
+        padding: const EdgeInsets.only(bottom: 80),
         itemCount: items.length,
         itemBuilder: (context, index) {
           final item = items[index];
@@ -91,7 +81,7 @@ class _PortphorioPageState extends State<PortphorioPage> {
 
   Future<void> _launchInWebViewOrVC(Uri url) async {
     if (!await launchUrl(url, mode: LaunchMode.externalApplication)) {
-      print('Could not launch $url');
+      debugPrint('Could not launch $url');
     }
   }
 }
